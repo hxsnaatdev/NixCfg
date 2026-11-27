@@ -3,8 +3,8 @@
     ./defaults/defaultPrefs.nix
     ./kanata-launchd.nix
   ];
-  nix.enable = false;
-  nix.settings.auto-optimise-store = true;
+  nix.enable = true;
+  nix.optimise.automatic = true;
 
   environment.systemPackages = with pkgs; [
     kanata

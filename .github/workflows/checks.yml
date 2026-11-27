@@ -1,5 +1,5 @@
 # .github/workflows/nix-check.yml
-name: Nix flake check
+name: Nix build
 
 on:
   push:
@@ -11,16 +11,26 @@ on:
       - '**.md'
       - LICENSE
 
+permission:
+  contents: read
+
+concurreny: 
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  build:
     runs-on: macos-15  # native arm64 (Apple Silicon) runner
+    timeout-minutes = 120
     steps:
       - uses: actions/checkout@v5
 
-      - uses: nixbuild/nix-quick-install-action@master
+      - uses: cachix/install-nix-action@v32
+        with: 
+          github_access_token: ${{secrets.GITHUB_TOKEN}}
 
-      - name: Flake check
-        run: nix flake check
+      - name: Evaluate flake
+        run: nix flake check --no-build --show-trace
 
-      - name: Build (no activation)
-        run: nix build .#darwinConfigurations.Hasnaats-MacBook-Air.system --no-link --show-trace
+      - name: Build system
+        run: nix build .#darwinConfigurations.Hasnaats-MacBook-Air.system --no-link --show-trace --print-build-logs

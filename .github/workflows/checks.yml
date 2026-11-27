@@ -14,7 +14,7 @@ on:
 permission:
   contents: read
 
-concurreny: 
+concurrency: 
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 

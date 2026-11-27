@@ -21,7 +21,7 @@ concurreny:
 jobs:
   build:
     runs-on: macos-15  # native arm64 (Apple Silicon) runner
-    timeout-minutes = 120
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
 

@@ -1,4 +1,4 @@
-# .github/workflows/nix-check.yml
+# .github/workflows/checks.yml
 name: Nix build
 
 on:
@@ -10,8 +10,9 @@ on:
     paths-ignore:
       - '**.md'
       - LICENSE
+  workflow_dispatch:
 
-permission:
+permissions:
   contents: read
 
 concurrency: 
@@ -26,8 +27,8 @@ jobs:
       - uses: actions/checkout@v5
 
       - uses: cachix/install-nix-action@v32
-        with: 
-          github_access_token: ${{secrets.GITHUB_TOKEN}}
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Evaluate flake
         run: nix flake check --no-build --show-trace

@@ -1,6 +1,6 @@
 ### NixCfg
 --- 
-THis is the (NIX)[https://nixos.org/] and (Home Manager)[https://github.com/nix-community/home-manager] configuration for managing my Macbook
+This is the [https://nixos.org/] and [https://github.com/nix-community/home-manager] configuration for managing my Macbook
 
 ## Usage
    first install (nix)[https://nixos.org/] and Homebrew. Then switch dir to this repo, Run **nix develop**.

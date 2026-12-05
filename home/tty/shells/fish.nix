@@ -1,9 +1,17 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  ezaParams = "--all --classify '--icons=always' --group-directories-first '--color=always' --color-scale --color-scale-mode=gradient --hyperlink";
+in {
   programs.fish = {
     enable = true;
     package = pkgs.fish;
 
+    shellInit = ''
+      set -gx EDITOR nvim
+      set -gx VISUAL nvim
+    '';
+
     interactiveShellInit = ''
+      fish_vi_key_bindings
       set -g fish_vi_force_cursor 1
       set -g fish_cursor_default block
       set -g fish_cursor_visual block
@@ -15,18 +23,50 @@
       bind -M normal Y 'commandline | fish_clipboard_copy'
       bind -M normal p 'commandline -i (fish_clipboard_paste)'
 
-      atuin init fish | source
-      set -x HOMEBREW_NO_ENV_HINTS 1
+      set -gx HOMEBREW_NO_ENV_HINTS 1
+      fish_add_path -m /opt/homebrew/bin
+      fish_add_path -m /opt/homebrew/sbin
+      fish_add_path -m /Users/ariz/.local/share/nvim/mason/staging/nil/bin
+      fish_add_path -m /Users/ariz/.local/bin
     '';
 
-    shellAbbrs = {
-      b = "btop";
-      nv = "nvim";
-      v = "vim";
-      zz = "zellij";
-      op = "opencode";
-      lg = "lazygit";
+    shellAliases = {
+      ls = "eza ${ezaParams}";
+      lt = "eza --tree --level=2 ${ezaParams}";
+      ll = "eza -lbhHigUmuSa@ ${ezaParams} | ov -H1";
     };
+
+    shellAbbrs = {
+      nv = {
+        position = "anywhere";
+        expansion = "nvim";
+      };
+      v = {
+        position = "anywhere";
+        expansion = "vim";
+      };
+      op = {
+        position = "anywhere";
+        expansion = "opencode";
+      };
+      zz = {
+        position = "anywhere";
+        expansion = "zellij";
+      };
+      b = {
+        position = "anywhere";
+        expansion = "btop";
+      };
+      lg = {
+        position = "anywhere";
+        expansion = "lazygit";
+      };
+      s = {
+        position = "anywhere";
+        expansion = "sioyek";
+      };
+    };
+
     functions = {
       y = {
         body = ''
@@ -37,6 +77,9 @@
           end
           rm -f -- "$tmp"
         '';
+      };
+      glob = {
+        body = ''fish -Nc "printf %s\n $argv" 2>/dev/null'';
       };
     };
 

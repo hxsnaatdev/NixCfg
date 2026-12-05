@@ -59,12 +59,12 @@
         */
 
         home-manager.darwinModules.home-manager
-        ({config, ...}: {
+        ({...}: {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "backup";
           home-manager.extraSpecialArgs = {
             inherit inputs;
-            syncthingGuiPasswordFile = config.sops.secrets."syncthing/guiPassword".path;
           };
           home-manager.users.ariz = import ./home/home-manager.nix;
         })

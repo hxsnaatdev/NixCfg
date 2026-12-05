@@ -1,7 +1,9 @@
 {pkgs, ...}: {
   imports = [
     ./defaults/defaultPrefs.nix
-    ./kanata-launchd.nix
+    # Kanata/Karabiner conflict: keep this off until the keyboard setup is
+    # ported and tested. The bundled kanata binary still exists in ~/.config.
+    # ./kanata-launchd.nix
   ];
   nix.enable = true;
   nix.optimise.automatic = true;

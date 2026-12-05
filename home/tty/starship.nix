@@ -1,6 +1,6 @@
 {...}: {
   programs.starship = {
     enable = true;
-    configPath = "/Users/ariz/.config/starship.toml";
+    settings = builtins.fromTOML (builtins.readFile ./starship.toml);
   };
 }
